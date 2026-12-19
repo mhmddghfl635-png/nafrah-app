@@ -1,9 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
-:root{--page:#faf7f0;--paper:#fcfaf2;--ink:#2b2624;--muted:#756b63;--gold:#ab8545;--rose:#c76678;--line:#e5ded1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font-family:"Arimo",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}::selection{background:#edd6cc;color:var(--ink)}
-.container-shell{width:min(1160px,calc(100% - 40px));margin-inline:auto}.eyebrow{color:var(--gold);font-weight:700}.section-title{font-size:clamp(1.8rem,3vw,2.35rem);line-height:1.35;font-weight:700}
-.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--ink);color:white;font-weight:700;transition:.2s}.primary-button:hover{background:#493e38;transform:translateY(-2px)}
+:root{--page:#f4f6f3;--paper:#fffefa;--ink:#3b342d;--muted:#81776c;--gold:#b99652;--rose:#c98d91;--line:#e9e2d7;--teal:#6f9995}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Cairo","Noto Naskh Arabic",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.invitation-serif{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+::selection{background:#e9d7ce;color:var(--ink)}
+.container-shell{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.eyebrow{color:var(--gold);font-weight:800}
+.section-title{font-family:"Amiri",serif;font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.4;font-weight:700}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:#725b43;color:white;font-weight:800;transition:.2s}
+.primary-button:hover{background:#594633;transform:translateY(-2px)}
 .outline-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--ink);font-weight:700}
-.invitation-paper{background:#fffdf8;border:1px solid var(--gold);box-shadow:0 24px 60px #4c332012;position:relative;isolation:isolate}.invitation-paper:before{content:"";position:absolute;inset:13px;border:1px solid #d9c7a6;pointer-events:none;z-index:-1}
-.input-field{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:13px 15px;color:var(--ink);outline:none}.input-field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ab85451a}
+.invitation-paper{background:#fffdf8;border:1px solid var(--gold);box-shadow:0 24px 60px #4c332012;position:relative;isolation:isolate}
+.invitation-paper:before{content:"";position:absolute;inset:13px;border:1px solid #d9c7a6;pointer-events:none;z-index:-1}
+.input-field{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:13px 15px;color:var(--ink);outline:none}
+.input-field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ab85451a}
