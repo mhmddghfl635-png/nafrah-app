@@ -1,8 +1,10 @@
 import {notFound} from "next/navigation";
 import {createClient} from "@/lib/supabase/server";
-import {CalendarDays,Clock,MapPin} from "lucide-react";
-type Invite={id:string;slug:string;template_style:string;title:string;hosts_names:string;event_date:string|null;event_time:string|null;location_name:string|null;maps_url:string|null;custom_message:string|null};
+import PublicInvitation from "@/components/public-invitation";
+type Invite={id:string;slug:string;template_style:string|null;title:string|null;hosts_names:string|null;event_date:string|null;event_time:string|null;location_name:string|null;maps_url:string|null;custom_message:string|null};
 export default async function PublicInvite({params}:{params:Promise<{slug:string}>}){
- const{slug}=await params;const db=await createClient();const{data,error}=await db.rpc("get_public_invitation",{p_slug:slug}).maybeSingle();if(error||!data)notFound();const i=data as Invite;const accent=i.template_style==="rose"?"#c76678":i.template_style==="royal-gold"?"#ab8545":"#756b63";
- return <main className="grid min-h-screen place-items-center bg-[#f5ebe0] px-5 py-12"><article className="invitation-paper w-full max-w-[560px] rounded-2xl px-8 py-14 text-center sm:px-14"><p className="font-bold" style={{color:accent}}>بسم الله الرحمن الرحيم</p><h1 className="my-9 text-3xl font-bold leading-relaxed">{i.title}</h1><p className="text-2xl font-bold" style={{color:accent}}>{i.hosts_names}</p>{i.custom_message&&<p className="mx-auto mt-7 max-w-sm leading-8 text-[#756b63]">{i.custom_message}</p>}<div className="mx-auto mt-10 grid max-w-sm gap-4 text-sm text-[#756b63]">{i.event_date&&<p className="flex items-center justify-center gap-2"><CalendarDays size={17}/>{i.event_date}</p>}{i.event_time&&<p className="flex items-center justify-center gap-2"><Clock size={17}/>{i.event_time}</p>}{i.location_name&&<p className="flex items-center justify-center gap-2"><MapPin size={17}/>{i.location_name}</p>}</div>{i.maps_url&&<a href={i.maps_url} target="_blank" rel="noreferrer" className="primary-button mt-9">عرض الموقع على الخريطة</a>}<p className="mt-12 text-xs text-[#ab8545]">نفرح • دعوات تُحفظ في الذاكرة</p></article></main>;
+ const{slug}=await params;const db=await createClient();
+ const{data,error}=await db.rpc("get_public_invitation",{p_slug:slug}).maybeSingle();
+ if(error||!data)notFound();
+ return <PublicInvitation invite={data as Invite}/>;
 }
