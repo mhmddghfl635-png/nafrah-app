@@ -87,15 +87,15 @@ export default function DashboardPage() {
 
   function csvCell(value: string | number) {
     let safe = String(value ?? "");
-    if (/^[=+\\-@\\t\\r]/.test(safe)) safe = "'" + safe;
+    if (/^[=+\-@\t\r]/.test(safe)) safe = "'" + safe;
     return '"' + safe.replace(/"/g, '""') + '"';
   }
 
   function safeFilePart(value: string) {
     return value
-      .replace(/[\\\\/:*?"<>|]/g, "-")
-      .replace(/[\\r\\n]+/g, " ")
-      .replace(/\\s+/g, "-")
+      .replace(/[\\/:*?"<>|]/g, "-")
+      .replace(/[\r\n]+/g, " ")
+      .replace(/\s+/g, "-")
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "")
       .slice(0, 80) || "دعوة";
@@ -121,7 +121,7 @@ export default function DashboardPage() {
         rsvp.note ?? "",
         rsvp.created_at ? new Date(rsvp.created_at).toLocaleString("ar-SA") : "",
       ]);
-      const csv = "\\uFEFF" + [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\\r\\n");
+      const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
