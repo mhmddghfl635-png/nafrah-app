@@ -27,13 +27,13 @@ export async function POST(request:NextRequest){
     if(requestedCount>maxGuests)
       return NextResponse.json({error:"عدد الحضور يتجاوز الحد المسموح لهذه الدعوة."},{status:400});
 
-    // Current production schema uses public.rsvps (not rsvp_responses).
-    const {data,error}=await db.from("rsvps").insert({
-      invitation_id:invite.id,guest_name:guest,attendance,
-      guests_count:requestedCount,note:note||null
-    }).select("id").single();
+    // Preserve the existing public RPC: it validates the published slug and inserts into public.rsvps.
+    const {data,error}=await db.rpc("submit_invitation_rsvp",{
+      p_slug:slug,p_guest_name:guest,p_attendance:attendance,
+      p_guest_count:requestedCount,p_note:note||null
+    });
     if(error) throw error;
-    return NextResponse.json({ok:true,id:data.id});
+    return NextResponse.json({ok:true,id:data});
   }catch(error){
     return NextResponse.json({error:error instanceof Error?error.message:"تعذر حفظ الرد."},{status:500});
   }
