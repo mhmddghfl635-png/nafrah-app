@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CalendarDays, CheckCircle2, Clock3, Heart, MapPin, Music2, Music, VolumeX, Users, Sparkles, CalendarPlus, ArrowDown } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Heart, MapPin, Music, VolumeX, Users, Sparkles, CalendarPlus } from "lucide-react";
 
 type Invite = {
   id:string; slug:string; template_style:string|null; title:string|null;
@@ -69,7 +69,7 @@ function Reveal({children}:{children:React.ReactNode}){
 export default function PublicInvitation({invite:i}:{invite:Invite}){
   const theme=palettes[i.template_style||"rose"]||palettes.rose;
   const audioRef=useRef<HTMLAudioElement>(null);
-  const [opened,setOpened]=useState(false),[musicOn,setMusicOn]=useState(false);
+  const [opened,setOpened]=useState(false),[showContent,setShowContent]=useState(false),[musicOn,setMusicOn]=useState(false);
   const [guest,setGuest]=useState(""),[count,setCount]=useState("1"),[attendance,setAttendance]=useState("attending"),[note,setNote]=useState("");
   const [busy,setBusy]=useState(false),[status,setStatus]=useState("");
   const [remaining,setRemaining]=useState({days:0,hours:0,minutes:0,seconds:0,done:false});
@@ -90,6 +90,7 @@ export default function PublicInvitation({invite:i}:{invite:Invite}){
   async function openEnvelope(){
     if(opened)return;
     setOpened(true);
+    window.setTimeout(()=>setShowContent(true),950);
     if(i.audio_url&&audioRef.current){
       try{audioRef.current.currentTime=0;await audioRef.current.play();setMusicOn(true)}
       catch{setMusicOn(false)}
@@ -114,15 +115,15 @@ export default function PublicInvitation({invite:i}:{invite:Invite}){
   return <main dir="rtl" className="min-h-screen overflow-hidden" style={{background:theme.bg,color:theme.ink}}>
     <audio ref={audioRef} src={i.audio_url||undefined} loop preload="none" onPause={()=>setMusicOn(false)} onPlay={()=>setMusicOn(true)}/>
     <AnimatePresence>
-      {!opened&&<motion.div key="envelope" className="fixed inset-0 z-[80] flex min-h-[100svh] items-center justify-center overflow-hidden px-5" style={{background:"radial-gradient(ellipse at center,"+theme.paper+" 0%,"+theme.bg+" 72%)"}} initial={{opacity:1}} exit={{opacity:0,transition:{duration:.55}}}>
+      {!showContent&&<motion.div key="envelope" className="fixed inset-0 z-[80] flex min-h-[100svh] items-center justify-center overflow-hidden px-5" style={{background:"radial-gradient(ellipse at center,"+theme.paper+" 0%,"+theme.bg+" 72%)"}} initial={{opacity:1}} exit={{opacity:0,transition:{duration:.55}}}>
         <div className="absolute inset-0 opacity-45" style={{backgroundImage:"radial-gradient("+theme.gold+"55 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
         <div className="relative w-full max-w-[440px] text-center">
           <p className="mb-8 text-xs tracking-[.32em]" style={{color:theme.muted}}>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيم</p>
           <motion.button type="button" onClick={openEnvelope} aria-label="اضغط لفتح الدعوة" className="relative mx-auto block w-full max-w-[370px] focus:outline-none focus-visible:ring-4 focus-visible:ring-offset-4" style={{perspective:1400}}>
             <motion.div className="relative aspect-[1.48] overflow-visible rounded-2xl shadow-[0_32px_70px_#4b343344]" animate={{y:[0,-5,0]}} transition={{duration:4,repeat:Infinity,ease:"easeInOut"}}>
               <div className="absolute inset-0 rounded-2xl border border-white/80" style={{background:"linear-gradient(145deg,"+theme.paper+","+theme.bg+")"}}/>
-              <div className="absolute inset-x-0 bottom-0 z-10 h-[72%] rounded-b-2xl" style={{background:"linear-gradient(145deg,"+theme.accent+"30,"+theme.gold+"35)",clipPath:"polygon(0 0,50% 65%,100% 0,100% 100%,0 100%)"}}/>
-              <motion.div className="absolute inset-x-0 top-0 z-20 h-[72%] origin-top" style={{background:"linear-gradient(155deg,"+theme.paper+","+theme.gold+"66)",clipPath:"polygon(0 0,100% 0,50% 100%)",backfaceVisibility:"hidden",transformStyle:"preserve-3d"}} animate={{rotateX:0}} transition={{duration:.9}}/>
+              <motion.div className="absolute inset-x-8 top-3 z-[5] h-[88%] rounded-t-lg border border-white/90 bg-[#fffdfb] shadow-lg" animate={opened?{y:-68,opacity:1}:{y:28,opacity:0}} transition={{duration:.8,ease:[.22,1,.36,1]}}/>\n              <div className="absolute inset-x-0 bottom-0 z-10 h-[72%] rounded-b-2xl" style={{background:"linear-gradient(145deg,"+theme.accent+"30,"+theme.gold+"35)",clipPath:"polygon(0 0,50% 65%,100% 0,100% 100%,0 100%)"}}/>
+              <motion.div className="absolute inset-x-0 top-0 z-20 h-[72%] origin-top" style={{background:"linear-gradient(155deg,"+theme.paper+","+theme.gold+"66)",clipPath:"polygon(0 0,100% 0,50% 100%)",backfaceVisibility:"hidden",transformStyle:"preserve-3d"}} animate={opened?{rotateX:-180}:{rotateX:0}} transition={{duration:.95,ease:[.22,1,.36,1]}}/>
               <motion.div className="absolute inset-0 z-30 flex items-center justify-center" whileHover={{scale:1.025}} whileTap={{scale:.97}}>
                 <WaxSeal text={initialsText} gold={theme.seal}/>
               </motion.div>
@@ -135,7 +136,7 @@ export default function PublicInvitation({invite:i}:{invite:Invite}){
       </motion.div>}
     </AnimatePresence>
     <AnimatePresence>
-      {opened&&<motion.div key="invitation-content" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.65}} className="relative">
+      {showContent&&<motion.div key="invitation-content" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.65}} className="relative">
         <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5"><span className="text-2xl font-extrabold">نُسق<span style={{color:theme.gold}}>.</span></span><span className="rounded-full border border-white/70 bg-white/35 px-4 py-2 text-[11px] backdrop-blur">دعوة خاصة لكم</span></header>
         <Reveal><motion.article initial={{y:70,opacity:0,scale:.97}} animate={{y:0,opacity:1,scale:1}} transition={{duration:1,ease:[.22,1,.36,1],delay:.12}} className="invitation-paper relative overflow-hidden rounded-[34px] px-5 py-12 text-center sm:rounded-[46px] sm:px-12 sm:py-16" style={{background:theme.paper,borderColor:theme.gold,color:theme.ink}}>
           <FloralCorner gold={theme.gold}/><FloralCorner gold={theme.gold} flip/>
