@@ -22,7 +22,7 @@ export default function InvitationEditor() {
   const params = useSearchParams();
   const editId = params.get("id");
   const requestedStyle = params.get("style") || params.get("template") || "rose";
-  const [style,setStyle] = useState<ThemeId>(requestedStyle === "royal" ? "royal" : requestedStyle === "classic" ? "classic" : "rose");
+  const [style,setStyle] = useState<ThemeId>(requestedStyle === "royal" || requestedStyle === "royal-gold" ? "royal-gold" : requestedStyle === "classic" ? "classic" : "rose");
   const [tab,setTab] = useState<Tab>("details");
   const [mobileView,setMobileView] = useState<"edit"|"preview">("edit");
   const [groom,setGroom] = useState("");
@@ -99,7 +99,7 @@ export default function InvitationEditor() {
       if(!user) throw new Error("سجّلي الدخول أولاً.");
       const payload={
         template_style:style,template:style,title:"دعوة لحضور ليلة العمر",
-        hosts_names:names,couple_names:names,
+        hosts_names:names,couple_names:{groom,bride},
         event_date:eventDate?new Date(eventDate+"T12:00:00").toISOString():null,
         event_time:eventTime||null,venue_name:venue,venue_address:venue,location_name:venue,
         maps_url:maps||null,message:welcome,custom_message:welcome,
@@ -135,7 +135,7 @@ export default function InvitationEditor() {
       <form id="nusq-editor-form" onSubmit={save} className="rose-glass-card mt-4 p-4 sm:p-6">
         {tab==="theme"&&<div className="space-y-4">
           <SectionTitle icon={<Palette size={18}/>} title="اختاري لوحة الدعوة" desc="يتغير المظهر فوراً مع الاحتفاظ بكل النصوص."/>
-          <div className="grid grid-cols-2 gap-3">{themeList.filter(t=>t.id!=="classic").map(t=><button type="button" key={t.id} onClick={()=>setStyle(t.id)} className={"rounded-2xl border-2 p-3 text-right "+(style===t.id?"border-rose-gold bg-pearl":"border-white/70 bg-white/70")}><div className="mb-3 h-20 rounded-xl" style={{background:t.background,border:"1px solid "+t.gold}}/><b className="text-sm">{t.name}</b><span className="mt-1 block text-[10px] text-[#8d777a]">{t.description}</span>{style===t.id&&<span className="mt-2 inline-flex items-center gap-1 text-[10px] text-[#8b6a35]"><Check size={13}/> القالب الحالي</span>}</button>)}</div>
+          <div className="grid grid-cols-2 gap-3">{themeList.filter(t=>t.id==="rose"||t.id==="royal-gold").map(t=><button type="button" key={t.id} onClick={()=>setStyle(t.id)} className={"rounded-2xl border-2 p-3 text-right "+(style===t.id?"border-rose-gold bg-pearl":"border-white/70 bg-white/70")}><div className="mb-3 h-20 rounded-xl" style={{background:t.background,border:"1px solid "+t.gold}}/><b className="text-sm">{t.name}</b><span className="mt-1 block text-[10px] text-[#8d777a]">{t.description}</span>{style===t.id&&<span className="mt-2 inline-flex items-center gap-1 text-[10px] text-[#8b6a35]"><Check size={13}/> القالب الحالي</span>}</button>)}</div>
           <div className="rounded-xl bg-white/70 p-3 text-xs leading-6 text-[#806b6d]">ألوان روز: وردي ناعم، وردي معتّق، ذهبي، ولؤلؤي. قالب رويال يستخدم درجات العاجي والذهبي.</div>
         </div>}
         {tab==="details"&&<div className="space-y-4">
@@ -166,7 +166,7 @@ export default function InvitationEditor() {
           <label className="block text-xs font-bold">عبارة طلب الرد<textarea className={field+" min-h-20"} value={rsvpQuestion} onChange={e=>setRsvpQuestion(e.target.value)}/></label>
         </div>}
         {notice&&<p role="status" className="mt-4 rounded-xl bg-white/80 p-3 text-xs leading-6 text-[#80535b]">{notice}</p>}
-        {shareUrl&&<div className="mt-3 rounded-xl border border-rose-gold/40 bg-pearl p-3"><p className="text-xs font-bold text-[#704b50]">رابط دعوتك المنشورة</p><div className="mt-2 flex gap-2"><input readOnly value={shareUrl} className="min-w-0 flex-1 rounded-lg border border-rose-pale bg-white px-2 text-xs" onFocus={e=>e.currentTarget.select()}/><button type="button" onClick={()=>void navigator.clipboard.writeText(shareUrl)} className="rounded-lg bg-rose-pale px-3 text-xs font-bold text-[#704b50]">نسخ</button></div></div>}
+        {shareUrl&&<div className="mt-3 rounded-xl border border-rose-gold/40 bg-pearl p-3"><p className="text-xs font-bold text-[#704b50]">رابط دعوتك المنشورة</p><div className="mt-2 flex gap-2"><input readOnly value={shareUrl} className="min-w-0 flex-1 rounded-lg border border-rose-pale bg-white px-2 text-xs" onFocus={e=>e.currentTarget.select()}/><button type="button" onClick={()=>void navigator.clipboard.writeText(shareUrl)} className="rounded-lg bg-rose-pale px-3 text-xs font-bold text-[#704b50]">نسخ</button><a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-lg bg-[#80535b] px-3 text-xs font-bold text-white">اختبار تجربة الضيف</a></div></div>}
         <div className="mt-6 flex items-center justify-between border-t border-rose-gold/20 pt-4"><button type="button" disabled={tab==="theme"} onClick={()=>setTab(tabs[Math.max(0,tabs.findIndex(t=>t.id===tab)-1)].id)} className="text-xs font-bold text-[#8d777a] disabled:opacity-30">السابق</button><button type="button" disabled={tab==="rsvp"} onClick={()=>setTab(tabs[Math.min(tabs.length-1,tabs.findIndex(t=>t.id===tab)+1)].id)} className="rounded-full bg-rose-pale px-5 py-2.5 text-xs font-bold text-[#704b50] disabled:opacity-30">التالي</button></div>
       </form>
     </section>
