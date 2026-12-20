@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   title: "نُسق | دعوات رقمية بتفاصيل تشبه ذوقك",
   description: "صمّمي دعوة زفاف رقمية تفاعلية أنيقة مع الصور والموسيقى والخريطة وتأكيد الحضور.",
   applicationName: "نُسق",
-  language: "ar",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
