@@ -1,21 +1,123 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
-:root{--page:#f4f6f3;--paper:#fffefa;--ink:#3b342d;--muted:#81776c;--gold:#b99652;--rose:#c98d91;--line:#e9e2d7;--teal:#6f9995}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);font-family:"Cairo","Noto Naskh Arabic",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,.invitation-serif{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700}
-a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-::selection{background:#e9d7ce;color:var(--ink)}
-.container-shell{width:min(1160px,calc(100% - 40px));margin-inline:auto}
-.eyebrow{color:var(--gold);font-weight:800}
-.section-title{font-family:"Amiri",serif;font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.4;font-weight:700}
-.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:#725b43;color:white;font-weight:800;transition:.2s}
-.primary-button:hover{background:#594633;transform:translateY(-2px)}
-.outline-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--ink);font-weight:700}
-.invitation-paper{background:#fffdf8;border:1px solid var(--gold);box-shadow:0 24px 60px #4c332012;position:relative;isolation:isolate}
-.invitation-paper:before{content:"";position:absolute;inset:13px;border:1px solid #d9c7a6;pointer-events:none;z-index:-1}
-.input-field{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:13px 15px;color:var(--ink);outline:none}
-.input-field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ab85451a}
+
+@theme {
+  --color-rose-pale: #F7E7E8;
+  --color-rose-antique: #D89A9E;
+  --color-rose-gold: #C5A059;
+  --color-pearl: #FDF8F8;
+  --font-family-heading: var(--font-amiri), "Amiri", serif;
+  --font-family-body: var(--font-tajawal), "Tajawal", sans-serif;
+}
+
+:root {
+  --page: #FDF8F8;
+  --paper: #fffdfd;
+  --ink: #49383b;
+  --muted: #8d777a;
+  --gold: #C5A059;
+  --rose: #D89A9E;
+  --rose-pale: #F7E7E8;
+  --pearl: #FDF8F8;
+  --line: #eadcdd;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-tajawal), "Tajawal", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, .invitation-serif, .font-heading {
+  font-family: var(--font-amiri), "Amiri", serif;
+  font-weight: 700;
+}
+p, small, label, input, textarea, select, button, .font-body {
+  font-family: var(--font-tajawal), "Tajawal", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #F7E7E8; color: #49383b; }
+.container-shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.eyebrow { color: var(--gold); font-weight: 800; }
+.section-title {
+  font-family: var(--font-amiri), "Amiri", serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.4;
+  font-weight: 700;
+}
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #9B626B;
+  color: white;
+  font-weight: 800;
+  transition: .2s;
+}
+.primary-button:hover { background: #80535b; transform: translateY(-2px); }
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+.invitation-paper {
+  background: var(--pearl);
+  border: 1px solid var(--gold);
+  box-shadow: 0 24px 60px #4c332012;
+  position: relative;
+  isolation: isolate;
+}
+.invitation-paper:before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #d9c7a6;
+  pointer-events: none;
+  z-index: -1;
+}
+.input-field {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  padding: 13px 15px;
+  color: var(--ink);
+  outline: none;
+}
+.input-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #C5A0591a; }
+
+/* Rose glass surface: soft pearl glass with a delicate gold edge. */
+.rose-glass-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(197 160 89 / 38%);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgb(253 248 248 / 82%), rgb(247 231 232 / 62%));
+  box-shadow: 0 16px 44px rgb(92 61 65 / 8%), inset 0 1px 0 rgb(255 255 255 / 82%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+.rose-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgb(255 255 255 / 42%), transparent 42%, rgb(212 175 55 / 5%));
+}
